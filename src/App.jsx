@@ -113,11 +113,11 @@ const CONSULTING_PRODUCTS = [
     id: 'consultoria-restart-dezembro',
     turmaLabel: 'Turma de Dezembro',
     name: 'Consultoria Método ReStart — Turma de Dezembro',
-    agenda: '12/12/2026 • 11:00 às 13:00 (Sábado - Google Meet)',
+    agenda: '21/12/2026 • 20:00 às 21:30 (Segunda-feira - Google Meet)',
     badge: 'Agenda Confirmada',
     originalPrice: 597.00,
     price: 99.99,
-    description: 'Encontro estratégico ao vivo via Google Meet no dia 12/12/2026 (11:00 às 13:00) para aplicar os 6 pilares do Método ReStart.'
+    description: 'Encontro estratégico ao vivo via Google Meet no dia 21/12/2026 (20:00 às 21:30) para aplicar os 6 pilares do Método ReStart.'
   },
   {
     id: 'consultoria-restart-fevereiro',
@@ -473,11 +473,11 @@ export default function App() {
     const itemsText = cart
       .map(
         (item) =>
-          `• ${item.quantity}x ${item.name} (${formatBRL(item.price)} cada)`
+          `• ${item.quantity}x ${item.name} — ${item.agenda} (${formatBRL(item.price)} cada)`
       )
       .join('\n');
 
-    const message = `Olá, Camila! Quero garantir minha vaga na *Consultoria Método ReStart* (Turma de Fevereiro). 🚀\n\n*Resumo do Pedido:*\n${itemsText}\n*Total com Desconto:* ${formatBRL(subtotal)} (Economia de ${formatBRL(totalSavings)})\n\n*Meus Dados:*\n• Nome: ${customerName || 'Não informado'}\n• WhatsApp: ${customerPhone || 'Não informado'}\n• Negócio/Área: ${customerBusiness || 'Não informado'}`;
+    const message = `Olá, Camila! Quero garantir minha vaga na *Consultoria Método ReStart*. 🚀\n\n*Resumo do Pedido:*\n${itemsText}\n*Total com Desconto:* ${formatBRL(subtotal)} (Economia de ${formatBRL(totalSavings)})\n\n*Meus Dados:*\n• Nome: ${customerName || 'Não informado'}\n• WhatsApp: ${customerPhone || 'Não informado'}\n• Negócio/Área: ${customerBusiness || 'Não informado'}`;
 
     const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
     window.open(url, '_blank', 'noopener,noreferrer');
@@ -496,16 +496,16 @@ export default function App() {
 
   return (
     <div className="min-h-screen w-full max-w-full overflow-x-clip flex flex-col bg-[#F7F4F0] text-[#0A0908]">
-      {/* Barra Superior de Aviso (Agenda Dezembro 12/12/2026) */}
+      {/* Barra Superior de Aviso (Agenda Dezembro 21/12/2026) */}
       <div className="bg-[#543D30] text-[#EAE8E5] text-sm py-3 px-4 text-center border-b border-[#9E7E69]/40">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2">
           <span className="inline-flex items-center gap-1.5 text-[#C4A459] font-bold uppercase tracking-wider text-xs">
             <Calendar className="w-4 h-4" /> Agenda Dezembro:
           </span>
           <span>
-            <strong>12/12/2026</strong> •{' '}
+            <strong>21/12/2026</strong> •{' '}
             <strong className="text-white underline decoration-[#C4A459] decoration-2 underline-offset-4">
-              Horário 11:00 às 13:00 (Sábado - Google Meet)
+              Horário 20:00 às 21:30 (Segunda-feira - Google Meet)
             </strong>
           </span>
         </div>
@@ -638,7 +638,7 @@ export default function App() {
                         </span>
                       </div>
                       <span className="text-xs sm:text-sm text-[#EAE8E5]/85 mt-1.5 block">
-                        Agenda Dezembro: 12/12/2026 • 11:00 às 13:00 (Sábado - Google Meet)
+                        Agenda Dezembro: 21/12/2026 • 20:00 às 21:30 (Segunda-feira - Google Meet)
                       </span>
                     </div>
 
@@ -664,7 +664,7 @@ export default function App() {
                 {/* Selos de Confiança */}
                 <div className="pt-2 flex flex-wrap items-center gap-6 text-sm sm:text-base text-[#EAE8E5]/85">
                   <span className="flex items-center gap-2">
-                    <Calendar className="w-5 h-5 text-[#C4A459]" /> 2 Encontros no Mês
+                    <Calendar className="w-5 h-5 text-[#C4A459]" /> Fevereiro: 2 Encontros no Mês
                   </span>
                   <span className="flex items-center gap-2">
                     <ShieldCheck className="w-5 h-5 text-[#C4A459]" /> Método Validado
@@ -798,26 +798,38 @@ export default function App() {
               O <strong>ReStart</strong> nasce de uma ideia simples e poderosa: recomeçar não significa voltar ao ponto de partida. Significa <strong>reorganizar a rota, fortalecer a visão e entrar em movimento</strong> para avançar com consistência.
             </p>
 
-            {/* Agenda Dezembro 12/12/2026 */}
+            {/* Agenda Dezembro 21/12/2026 */}
             <div className="pt-8 max-w-3xl mx-auto text-left">
               <div className="bg-[#543D30] text-white rounded-3xl p-7 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center gap-5 shadow-xl border-2 border-[#9E7E69]">
                 <div className="w-16 h-16 rounded-2xl bg-[#9E7E69] text-white flex flex-col items-center justify-center shrink-0 font-bold leading-tight">
                   <span className="text-xs uppercase tracking-wider">DEZ</span>
-                  <span className="text-xl">12</span>
+                  <span className="text-xl">21</span>
                 </div>
                 <div>
                   <span className="text-xs font-bold uppercase tracking-widest text-[#C4A459]">
                     Próximo Encontro Confirmado
                   </span>
                   <h3 className="font-serif text-2xl sm:text-3xl font-bold text-white mt-0.5">
-                    Agenda Dezembro: 12/12/2026
+                    Agenda Dezembro: 21/12/2026
                   </h3>
                   <p className="text-base sm:text-lg text-[#EAE8E5] mt-1.5">
-                    <strong>Horário: 11:00 às 13:00</strong> (Sábado • Ao vivo via <strong>Google Meet</strong>)
+                    <strong>Horário: 20:00 às 21:30</strong> (Segunda-feira • Ao vivo via <strong>Google Meet</strong>)
                   </p>
                 </div>
               </div>
             </div>
+
+            {/* Nova arte oficial de divulgação — encontro de dezembro */}
+            <figure className="max-w-sm mx-auto mt-6">
+              <img
+                src="/images/mentoria-restart-21-12-2026.webp"
+                alt="Mentoria ReStart com Camila Nobre. Nova agenda: segunda-feira, 21 de dezembro de 2026, das 20h às 21h30, on-line via Google Meet, com certificação. 83% de desconto: de R$ 597,00 por R$ 99,99. WhatsApp (21) 99439-2628."
+                width="900"
+                height="1600"
+                loading="lazy"
+                className="w-full h-auto rounded-2xl shadow-xl border-2 border-[#9E7E69]"
+              />
+            </figure>
           </div>
         </section>
 
@@ -1035,13 +1047,13 @@ export default function App() {
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-7">
             <div className="space-y-4">
               <span className="text-sm font-bold uppercase tracking-[0.25em] text-[#C4A459]">
-                Agenda Dezembro: 12/12/2026 • 11:00 às 13:00 (Sábado - Google Meet)
+                Agenda Dezembro: 21/12/2026 • 20:00 às 21:30 (Segunda-feira - Google Meet)
               </span>
               <h2 className="font-serif text-4xl sm:text-6xl font-semibold text-white">
                 Pronto para Ativar ReStart
               </h2>
               <p className="text-lg sm:text-xl text-[#EAE8E5]/85 max-w-2xl mx-auto">
-                Garanta sua vaga para o encontro ao vivo no dia <strong>12/12/2026 (Sábado, das 11:00 às 13:00 via Google Meet)</strong> com condição promocional exclusiva.
+                Garanta sua vaga para o encontro ao vivo no dia <strong>21/12/2026 (Segunda-feira, das 20:00 às 21:30 via Google Meet)</strong> com condição promocional exclusiva.
               </p>
             </div>
 
@@ -1107,7 +1119,7 @@ export default function App() {
 
             <div className="pt-4">
               <a
-                href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Olá, Camila! Tenho dúvidas sobre a Turma de Dezembro (12/12/2026) ou Turma de Fevereiro do Método ReStart por R$ 99,99.')}`}
+                href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Olá, Camila! Tenho dúvidas sobre a Turma de Dezembro (21/12/2026) ou Turma de Fevereiro do Método ReStart por R$ 99,99.')}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2.5 bg-white hover:bg-[#EAE8E5] text-[#0A0908] border-2 border-[#543D30]/30 font-bold py-4 px-8 rounded-2xl transition-all text-base shadow-lg"
@@ -1345,7 +1357,7 @@ export default function App() {
 
                   <form id="checkout-form" onSubmit={handleCheckoutWhatsApp} className="space-y-4 pt-2">
                     <h4 className="text-sm font-bold uppercase tracking-wider text-[#543D30]">
-                      Dados para Agendamento (Fevereiro)
+                      Dados para Agendamento
                     </h4>
                     <div>
                       <label htmlFor="cart-name" className="sr-only">Seu nome completo</label>
